@@ -1,4 +1,4 @@
-# Season colors
+# Material You Season colors
 
 Material You takes its colors from your wallpaper. This experiment takes them from the day of the year.
 
