@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23006877'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f7c600'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#d8e2ff" />
+    <title>Season colors</title>
+    <meta
+      name="description"
+      content="An interactive exploration of Android Material You dynamic color where the day of the year sets the theme instead of the wallpaper. Drag a slider through the year and eight Android app mockups change color. It compares one seed color with three chosen colors, light with dark, and north with south."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&amp;family=Roboto+Flex:wght@400..700&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@1&amp;icon_names=add,add_circle,alarm,arrow_back,battery_full,battery_saver,bluetooth,brightness_6,calculate,calendar_month,call,chat_bubble,chevron_left,chevron_right,contrast,do_not_disturb_on,edit,event,favorite,flashlight_on,hourglass_empty,keyboard_arrow_down,mail,map,menu,mic,more_vert,music_note,pause,photo_camera,play_arrow,schedule,search,send,settings,signal_cellular_alt,skip_next,skip_previous,timer,videocam,wifi&amp;display=block"
+    />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div>
+          <h1>Season colors</h1>
+          <div id="date"></div>
+        </div>
+        <div>
+          <p id="name"></p>
+          <p id="note"></p>
+        </div>
+      </div>
+    </header>
+    <div class="bar">
+      <div class="wrap">
+        <div class="year" id="year">
+          <div class="bands" id="bands"></div>
+          <input type="range" id="day" min="0" max="364" aria-label="Day of the year" />
+        </div>
+        <div class="months" id="months" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="under">
+      <div class="wrap">
+        <div class="ctl" id="ctl">
+          <button id="play" type="button"></button>
+          <button id="prev" class="sq" type="button" aria-label="Previous day">
+            <i aria-hidden="true">chevron_left</i>
+          </button>
+          <button id="next" class="sq" type="button" aria-label="Next day">
+            <i aria-hidden="true">chevron_right</i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <main>
+      <section>
+        <div class="wrap">
+          <h2>Eight apps on this day</h2>
+          <p>
+            The date sets every color below. Android normally takes these colors from the wallpaper. All names
+            and messages are samples.
+          </p>
+          <div class="apps" id="apps" tabindex="0" role="group" aria-label="App mockups"></div>
+        </div>
+      </section>
+      <section class="four">
+        <div class="wrap">
+          <h2>One app in four seasons</h2>
+          <p>The dates stay fixed here, so you can compare the seasons directly.</p>
+          <div class="pick" id="pick"></div>
+          <div class="hs" tabindex="0" role="group" aria-label="Four seasons">
+            <div class="apps" id="four"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
