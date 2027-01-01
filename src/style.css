@@ -314,6 +314,9 @@ figcaption {
   border-radius: 22px !important;
 }
 @media (max-width: 680px) {
+  :root {
+    --strip: 56px;
+  }
   .top .wrap {
     grid-template-columns: minmax(0, 1fr);
   }

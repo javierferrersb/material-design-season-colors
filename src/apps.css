@@ -13,6 +13,18 @@
     --k: 0.76;
   }
 }
+/* On an upright phone, one mockup, its name and the sticky strip fit on the screen together.
+   174px is the strip (104), the name (35), the border (14) and some free space.
+   tan(atan2()) divides two lengths into a plain number. 100svh is the height with the browser's bars visible. */
+@media (max-width: 680px) and (min-height: 501px) {
+  .apps figure {
+    --k: clamp(
+      0.4,
+      tan(atan2(100svh - 174px - env(safe-area-inset-top, 0px), 900px)),
+      0.76
+    );
+  }
+}
 .ph {
   width: var(--w);
   height: var(--h);
