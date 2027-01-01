@@ -16,7 +16,7 @@ You need Node.js and pnpm.
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:4517
+pnpm dev      # http://localhost:5283
 pnpm test
 pnpm build    # writes dist/
 ```
