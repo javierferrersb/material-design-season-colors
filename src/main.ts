@@ -1,4 +1,6 @@
-import { APPS, icon, phone } from './apps';
+import './style.css';
+import './apps.css';
+import { APPS, dateOf, icon, phone, setDates } from './apps';
 import { dragStrip } from './strip';
 import { paint, stripColor, themeOn, type Source } from './theme';
 import { DAYS, KEYS, colorsOn, dayOfYear, mod, seasonDay, type Role } from './year';
@@ -37,12 +39,13 @@ function drawDay() {
   const d = season(state.day),
     { near } = colorsOn(d),
     theme = themeOn(d, dark(), source());
-  const text = new Date(Date.UTC(2025, 0, 1 + state.day)).toLocaleDateString('en-GB', {
+  const text = dateOf(state.day).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',
     timeZone: 'UTC',
   });
   paint(document.documentElement, theme, dark());
+  setDates($('apps'), state.day, state.hemi === 'south');
   document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = theme.pc;
   $('date').textContent = text;
   $('name').textContent = near.name;
@@ -67,6 +70,7 @@ function drawFour() {
   ).join('');
   [...$('four').children].forEach((el, i) => {
     const day = KEYS.find((k) => k.name === FOUR[i]![1])!.day;
+    setDates(el, day, false);
     paint(el.firstElementChild as HTMLElement, themeOn(day, dark(), source()), dark());
   });
 }

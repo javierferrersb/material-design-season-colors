@@ -1,0 +1,1028 @@
+/* The phones. The screen is 412 x 900 dp, and --k scales it to the page.
+   content-visibility lets the browser skip the phones that are out of view. This keeps "Play the year" smooth. */
+.apps figure {
+  --k: 0.665;
+  --w: calc(412px * var(--k) + 14px);
+  --h: calc(900px * var(--k) + 14px);
+  width: var(--w);
+  content-visibility: auto;
+  contain-intrinsic-size: var(--w) calc(var(--h) + 36px);
+}
+@media (min-width: 375px) and (max-width: 680px) {
+  .apps figure {
+    --k: 0.76;
+  }
+}
+.ph {
+  width: var(--w);
+  height: var(--h);
+  border-radius: 40px;
+  border: 7px solid #17181a;
+  box-shadow: inset 0 0 0 1px var(--ov);
+  background: var(--sf);
+  overflow: hidden;
+  contain: strict;
+}
+.scr {
+  width: 412px;
+  height: 900px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sf);
+  color: var(--os);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.scr b {
+  font-weight: 500;
+}
+.scr small {
+  font-size: 12px;
+  color: var(--osv);
+}
+.scr i {
+  font-size: 24px;
+}
+.scr img {
+  display: block;
+  object-fit: cover;
+}
+.handle {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  translate: -50%;
+  width: 124px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--os);
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  padding: 4px 24px 0;
+  font-size: 15px;
+  font-weight: 500;
+  flex: none;
+  position: relative;
+}
+.status i {
+  font-size: 18px;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+.cam {
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  translate: -50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0b0b0c;
+}
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 64px;
+  padding: 0 18px;
+  font-size: 20px;
+  flex: none;
+}
+.appbar b {
+  flex: 1;
+}
+.face {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 500;
+  font-size: 16px;
+  flex: none;
+}
+.fab {
+  position: absolute;
+  right: 18px;
+  bottom: 42px;
+  min-width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--t);
+  color: var(--ot);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px #0003;
+}
+.fab i {
+  font-size: 28px;
+}
+
+.navbar {
+  margin-top: auto;
+  display: flex;
+  height: 98px;
+  padding: 12px 8px 0;
+  background: var(--sc);
+  flex: none;
+  position: relative;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--osv);
+  text-align: center;
+}
+.navbar > div {
+  flex: 1;
+}
+.navbar span {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 32px;
+  border-radius: 16px;
+  margin: 0 auto 4px;
+  position: relative;
+}
+.navbar .on {
+  color: var(--os);
+}
+.navbar .on span {
+  background: var(--s2);
+  color: var(--os3);
+}
+.navbar em {
+  position: absolute;
+  left: 33px;
+  top: 1px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: #b3261e;
+  color: #fff;
+  font-style: normal;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* home */
+.wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--opc);
+}
+.glance {
+  padding: 30px 30px 0;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.glance > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.glance > div + div {
+  font-size: 18px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px 0;
+  padding: 0 16px;
+  margin-top: auto;
+}
+.grid.dock {
+  margin: 30px 0 24px;
+}
+.app {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+.app span {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sf);
+  color: var(--pi);
+}
+.app i {
+  font-size: 30px;
+}
+.scr .app small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--opc);
+}
+.homesearch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  margin: 0 24px 38px;
+  padding: 0 18px;
+  border-radius: 28px;
+  background: var(--sch);
+  color: var(--pi);
+}
+.homesearch span {
+  flex: 1;
+}
+.a-home .handle {
+  background: var(--op);
+}
+
+/* notification shade */
+.a-quick {
+  background: var(--sc);
+}
+.shade {
+  padding: 6px 16px 0;
+  display: grid;
+  gap: 12px;
+}
+.clockrow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 8px;
+  font-weight: 500;
+}
+.clockrow b {
+  font-size: 30px;
+  line-height: 1.1;
+}
+.bright {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+}
+.bright div {
+  height: 40px;
+}
+.bright div:first-child {
+  width: 62%;
+  border-radius: 14px 4px 4px 14px;
+  background: var(--p);
+  color: var(--op);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+.bright div:last-child {
+  flex: 1;
+  border-radius: 4px 14px 14px 4px;
+  background: var(--s2);
+}
+.bright span {
+  width: 4px;
+  height: 48px;
+  border-radius: 2px;
+  background: var(--pi);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.tile {
+  height: 68px;
+  border-radius: 34px;
+  background: var(--sf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.tile.wide {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 20px;
+}
+.tile b,
+.tile small {
+  display: block;
+  line-height: 1.3;
+  font-size: 14px;
+}
+.scr .tile small {
+  font-size: 13px;
+}
+.tile.on {
+  border-radius: 20px;
+  background: var(--p);
+  color: var(--op);
+}
+.tile.on small {
+  color: inherit;
+}
+.foot {
+  display: flex;
+  gap: 10px;
+  padding: 0 2px;
+}
+.foot span {
+  flex: 1;
+}
+.foot i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sf);
+  font-size: 20px;
+  line-height: 36px;
+  text-align: center;
+}
+/* Android takes the colors of the media player from the album art, so they are fixed. */
+.media {
+  position: relative;
+  height: 168px;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #f6ead6;
+  background: #1f3a56;
+}
+.media img {
+  position: absolute;
+  right: 0;
+  width: 62%;
+  height: 100%;
+  object-position: 50% 85%;
+}
+.media > div {
+  position: absolute;
+  inset: 0;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #1f3a56 44%, #1f3a56b8 75%, #1f3a5699);
+}
+.mhead,
+.mrow,
+.mbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mhead i {
+  font-size: 20px;
+}
+.mhead span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: #f6ead626;
+}
+.mhead span i {
+  font-size: 16px;
+}
+.mrow b {
+  font-size: 16px;
+}
+.mrow p {
+  font-size: 14px;
+  opacity: 0.85;
+}
+.mplay {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #f6ead6;
+  color: #1f3a56;
+}
+.mbar {
+  gap: 14px;
+}
+.mbar span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #f6ead655;
+}
+.mbar u {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 2px;
+  background: #f6ead6;
+}
+.notices {
+  display: grid;
+  gap: 3px;
+}
+.notice {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--sf);
+  font-size: 14px;
+}
+.notice:first-child {
+  border-radius: 28px 28px 6px 6px;
+}
+.notice:last-child {
+  border-radius: 6px 6px 28px 28px;
+}
+.notice > div {
+  flex: 1;
+}
+.notice b,
+.notice small {
+  display: block;
+}
+.notice p {
+  color: var(--osv);
+}
+.dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--p);
+  color: var(--op);
+  flex: none;
+}
+.scr .dot i {
+  font-size: 20px;
+}
+.scr .chev {
+  font-size: 20px;
+  color: var(--osv);
+}
+
+/* messages */
+.appbar.chat {
+  gap: 18px;
+}
+.appbar.chat .face {
+  width: 38px;
+  height: 38px;
+  margin-right: -6px;
+}
+.thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 4px 12px;
+  justify-content: flex-end;
+}
+.thread time {
+  align-self: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--osv);
+  margin-bottom: 14px;
+}
+.thread p {
+  max-width: 300px;
+  padding: 11px 16px;
+  border-radius: 22px;
+}
+.thread p.in {
+  background: var(--schh);
+}
+.thread p.out {
+  align-self: flex-end;
+  background: var(--p);
+  color: var(--op);
+}
+.thread img {
+  width: 292px;
+  height: 196px;
+  border-radius: 6px 22px 22px 6px;
+}
+.thread p.in.first {
+  border-bottom-left-radius: 6px;
+}
+.thread p.in.last {
+  border-top-left-radius: 6px;
+  margin-bottom: 14px;
+}
+.thread p.out.first {
+  border-bottom-right-radius: 6px;
+}
+.thread p.out.last {
+  border-top-right-radius: 6px;
+  margin-bottom: 14px;
+}
+.thread p.in.only {
+  margin-bottom: 14px;
+}
+.thread small {
+  align-self: flex-end;
+  padding: 2px 6px 0;
+}
+.compose {
+  display: flex;
+  gap: 8px;
+  padding: 12px 12px 34px;
+}
+.compose > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+  border-radius: 26px;
+  padding: 0 16px;
+  background: var(--sch);
+  color: var(--osv);
+}
+.compose > div span {
+  flex: 1;
+}
+.send {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+  color: var(--os3);
+}
+
+/* calendar */
+.appbar.cal {
+  gap: 18px;
+}
+.appbar.cal b {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+}
+.today {
+  width: 23px;
+  height: 23px;
+  border: 2px solid var(--os);
+  border-top-width: 5px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 38px;
+  height: 268px;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 14px;
+  flex: none;
+}
+.month > * {
+  align-self: center;
+  justify-self: center;
+  width: 34px;
+  line-height: 34px;
+}
+.month .now {
+  border-radius: 50%;
+  background: var(--p);
+  color: var(--op);
+  font-weight: 600;
+}
+.agendas {
+  flex: 1;
+  border-top: 1px solid var(--ov);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.agenda {
+  display: flex;
+  padding-right: 14px;
+}
+.agenda > div:first-child {
+  width: 62px;
+  text-align: center;
+  flex: none;
+}
+.agenda > div:last-child {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+}
+.agenda small,
+.agenda > div:first-child b {
+  display: block;
+}
+.agenda > div:first-child b {
+  width: 38px;
+  margin: auto;
+  font-size: 22px;
+  line-height: 38px;
+  font-weight: 400;
+}
+.agenda.now small {
+  color: var(--pi);
+  font-weight: 600;
+}
+.agenda.now > div:first-child b {
+  border-radius: 50%;
+  background: var(--p);
+  color: var(--op);
+}
+.event {
+  padding: 7px 12px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+}
+.event b,
+.event span {
+  display: block;
+  line-height: 1.35;
+}
+
+/* clock */
+.appbar.big {
+  font-size: 32px;
+  height: 76px;
+  padding-left: 24px;
+}
+.alarms {
+  display: grid;
+  gap: 10px;
+  padding: 4px 16px;
+}
+.alarm {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 20px;
+  min-height: 122px;
+  align-items: center;
+  border-radius: 28px;
+  background: var(--sc);
+  color: var(--osv);
+}
+.alarm small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.alarm .time {
+  font-size: 54px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.alarm.on {
+  background: var(--pc);
+  color: var(--opc);
+}
+.alarm.on small {
+  color: inherit;
+}
+.alarm.on .time {
+  font-weight: 500;
+}
+.side {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.switch {
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  border: 2px solid var(--o);
+  background: var(--schh);
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+.switch i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--o);
+}
+.on .switch {
+  justify-content: flex-end;
+  padding: 0 2px;
+  border-color: var(--p);
+  background: var(--p);
+}
+.scr .on .switch i {
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  background: var(--op);
+  color: var(--p);
+}
+.fab.mid {
+  right: auto;
+  left: 50%;
+  translate: -50%;
+  bottom: 116px;
+  width: 88px;
+  height: 88px;
+  border-radius: 30px;
+}
+.fab.mid i {
+  font-size: 36px;
+}
+
+/* calculator */
+.display {
+  background: var(--sch);
+  border-radius: 0 0 32px 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.sum {
+  margin-top: auto;
+  padding: 0 26px;
+  text-align: right;
+  font-size: 76px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.sum span {
+  display: inline-block;
+  width: 3px;
+  height: 66px;
+  margin-left: 6px;
+  vertical-align: -8px;
+  background: var(--pi);
+}
+.result {
+  padding: 10px 30px 26px;
+  text-align: right;
+  font-size: 38px;
+  color: var(--osv);
+}
+.sci {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px 8px;
+  font-size: 22px;
+  color: var(--osv);
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  padding: 6px 14px 36px;
+}
+.keys div {
+  height: 86px;
+  border-radius: 43px;
+  display: grid;
+  place-items: center;
+  background: var(--sc);
+  font-size: 32px;
+}
+.keys .op {
+  background: var(--s2);
+  color: var(--os3);
+}
+.keys .ac {
+  background: var(--tc);
+  color: var(--otc);
+}
+.keys .eq {
+  background: var(--p);
+  color: var(--op);
+  border-radius: 28px;
+}
+
+/* mail */
+.mailsearch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 54px;
+  margin: 6px 16px 0;
+  padding: 0 12px 0 16px;
+  border-radius: 27px;
+  background: var(--sch);
+  flex: none;
+}
+.mailsearch span:not(.face) {
+  flex: 1;
+  color: var(--osv);
+}
+.label {
+  padding: 14px 18px 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--osv);
+}
+.letter {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--osv);
+}
+.letter .face {
+  width: 40px;
+  height: 40px;
+  font-size: 19px;
+  margin-top: 4px;
+}
+.letter > div {
+  flex: 1;
+}
+.from,
+.text {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.from span {
+  font-size: 16px;
+}
+.subject,
+.text span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.unread .from,
+.unread .subject {
+  color: var(--os);
+  font-weight: 700;
+}
+.scr .unread .from small {
+  color: var(--os);
+  font-weight: 700;
+}
+.scr .star {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  color: #f0a500;
+  flex: none;
+}
+svg.star path {
+  fill: none;
+  stroke: var(--osv);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.fab.text {
+  bottom: 114px;
+  height: 58px;
+  padding: 0 20px 0 16px;
+  background: var(--pc);
+  color: var(--opc);
+  font-weight: 500;
+}
+.fab.text i {
+  font-size: 24px;
+}
+
+/* music */
+.appbar .center {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.appbar .center small {
+  display: block;
+}
+.cover {
+  width: 364px;
+  height: 364px;
+  margin: 8px 24px 0;
+  border-radius: 20px;
+}
+.song {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 26px 12px;
+}
+.song b {
+  font-size: 26px;
+  line-height: 1.2;
+}
+.song p {
+  color: var(--osv);
+}
+.scr .liked {
+  font-size: 28px;
+  color: var(--pi);
+}
+.wave {
+  display: block;
+  width: 364px;
+  margin: 0 24px;
+  fill: var(--pi);
+  flex: none;
+}
+.wave path {
+  fill: none;
+  stroke: var(--pi);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.wave .rest {
+  stroke: var(--s2);
+}
+.times {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 26px 0;
+  font-size: 12px;
+  color: var(--osv);
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+}
+.controls span {
+  flex: 1;
+  height: 84px;
+  border-radius: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+  color: var(--os3);
+}
+.controls .play {
+  flex: 1.5;
+  border-radius: 28px;
+  background: var(--p);
+  color: var(--op);
+}
+.scr .controls i {
+  font-size: 34px;
+}
+.extras {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 44px;
+  color: var(--osv);
+}
+.upnext {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 20px 38px;
+  border-radius: 28px 28px 0 0;
+  background: var(--sc);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--osv);
+}
+.upnext .on {
+  color: var(--pi);
+}
+.clear {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+}
+.clear span {
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: var(--sf);
+}

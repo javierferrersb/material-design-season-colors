@@ -27,6 +27,8 @@ The year has a list of key days. Each one has a hue and a chroma (color strength
 
 There is one change to the Material rules. In light mode, Material fills buttons with a dark tone, and dark yellow is brown. Here, yellow hues stay bright and get dark text.
 
+The mockups use real Android sizes (412 × 900 dp), and only the parts that Material You controls change color. Photos, album art, avatars and calendar events keep their own colors, as in real apps.
+
 The tests check every day of the year, in light and dark: text contrast is at least 4.5:1, and the main color never jumps from one day to the next.
 
 | File           | Contents                                                |
@@ -34,6 +36,8 @@ The tests check every day of the year, in light and dark: text contrast is at le
 | `src/year.ts`  | The color calendar. Change the colors of a season here. |
 | `src/theme.ts` | The Material color roles for a day                      |
 | `src/apps.ts`  | The app mockups                                         |
+| `src/apps.css` | The styles of the mockups                               |
+| `src/art/`     | The photo and the album cover                           |
 | `src/strip.ts` | Drag and tap on the year strip                          |
 | `src/main.ts`  | The page and its controls                               |
 

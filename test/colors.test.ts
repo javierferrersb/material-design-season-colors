@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { Hct, argbFromHex } from '@material/material-color-utilities';
 import { describe, expect, it } from 'vitest';
-import { APPS, phone } from '../src/apps';
+import { APPS, monthGrid, phone } from '../src/apps';
 import { dayAt } from '../src/strip';
 import { themeOn, type Theme } from '../src/theme';
 import { DAYS, KEYS, seasonDay } from '../src/year';
@@ -97,10 +97,26 @@ it('asks Google Fonts for each icon in use', () => {
   const html = readFileSync('index.html', 'utf8'),
     list = html.match(/icon_names=([\w,]+)/)![1]!.split(',');
   const used = new Set(
-    [...(Object.keys(APPS).map(phone).join('') + html).matchAll(/<i[ >][^<]*?>?([a-z_0-9]+)<\/i>/g)].map(
+    [...(Object.keys(APPS).map(phone).join('') + html).matchAll(/<i(?: [^>]*)?>([a-z_0-9]+)<\/i>/g)].map(
       (m) => m[1]!,
     ),
   );
   expect([...used, 'pause', 'play_arrow'].filter((n) => !list.includes(n))).toEqual([]);
   expect(list).toEqual([...list].sort());
+});
+
+it('keeps photos, album art, avatars and events in fixed colors', () => {
+  for (const file of ['river', 'cover']) expect(phone('Messages') + phone('Music')).toContain(`${file}.jpg`);
+  const fixed = Object.keys(APPS).flatMap((n) => phone(n).match(/class="(face|event)" style="[^"]*"/g) ?? []);
+  expect(fixed.length).toBeGreaterThan(10);
+  expect(fixed.filter((s) => s.includes('var('))).toEqual([]);
+  const css = readFileSync('src/apps.css', 'utf8');
+  for (const [, rule] of css.matchAll(/\.(?:media|mplay|mbar|mhead)[^{]*\{([^}]*)\}/g))
+    expect(rule).not.toContain('var(--');
+});
+it('draws the month of the chosen day', () => {
+  const march = monthGrid(62); // 4 March 2027, a Thursday
+  expect(march).toContain('<span class="now">4</span>');
+  expect(march.match(/<span><\/span>/g) ?? []).toHaveLength(0); // 1 March 2027 is a Monday
+  expect(march).toContain('<span>31</span>');
 });
